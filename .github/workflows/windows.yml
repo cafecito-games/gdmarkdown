@@ -45,7 +45,7 @@ jobs:
           work="$(mktemp -d)"
           curl -fsSL --retry 3 "https://github.com/godotengine/godot-builds/releases/download/${version}/${asset}" -o "$work/$asset"
           echo "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953  $work/$asset" | sha256sum -c -
-          unzip -q "$work/$asset" -d "$work"
+          python -m zipfile -e "$work/$asset" "$work"
           GODOT_BIN="$work/Godot_v${version}_win64_console.exe" bash scripts/test-gdextension-load
 
       - name: Upload Windows x86_64 DLL
