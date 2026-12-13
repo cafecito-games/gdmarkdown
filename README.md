@@ -65,7 +65,7 @@ add_child(view)
   requests or calls `OS.shell_open`. Links emit signals and images resolve
   locally (`res://`) or through your own `image_resolver` callback.
 - **One portable C++ codebase.** Ships prebuilt native binaries for macOS, iOS,
-  Android, and Linux with no `SwiftGodot` or Java/Gradle dependencies.
+  Android, Linux, and Windows x86_64 with no `SwiftGodot` or Java/Gradle dependencies.
 
 ## Install
 
@@ -85,7 +85,7 @@ Enable **gdmarkdown** in *Project ▸ Project Settings ▸ Plugins*.
 
 ### Platform slices
 
-Releases publish a `gpm-index.toml` alongside 8 independent platform slices, so
+Releases publish a `gpm-index.toml` alongside 9 independent platform slices, so
 `gpm` downloads `core` plus only the native binaries your project targets:
 
 | Slice | Contents |
@@ -98,6 +98,7 @@ Releases publish a `gpm-index.toml` alongside 8 independent platform slices, so
 | `android.x86_64` | `bin/android/libgdmarkdown.android.release.x86_64.so` (`x86_64`) |
 | `linux.x86_64` | `bin/linux_x86_64/libgdmarkdown.so` (`x86_64`) |
 | `linux.arm64` | `bin/linux_arm64/libgdmarkdown.so` (`arm64`) |
+| `windows.x86_64` | `bin/windows_x86_64/gdmarkdown.dll` (x86_64) |
 
 ### Manual / vendored install
 
@@ -313,6 +314,12 @@ toolchain (Xcode for macOS/iOS, Android NDK for Android, GCC/Clang for Linux),
 [gpm](https://github.com/cafecito-games/godot-package-manager) `0.6.0+`, and
 Godot `4.6+` (pinned to `4.7.2` in CI).
 
+On Windows x86_64, install the Visual Studio C++ desktop tools and SCons for
+Windows Python. Run `task windows` and `task test:extension-load` from Git Bash
+with Godot on PATH (or set `GODOT_BIN` to the console executable). The DLL
+links the MSVC runtime statically. The pinned gdtest runner currently ships
+only for Linux and macOS.
+
 ```sh
 # Install gdtest runner
 task install
@@ -322,13 +329,14 @@ task macos               # addons/gdmarkdown/bin/macos_arm64/gdmarkdown.framewor
 task ios                 # addons/gdmarkdown/bin/ios/gdmarkdown.xcframework (device + sim)
 task android             # arm64, arm32, and x86_64 Android .so libraries
 task linux               # linux_x86_64 / linux_arm64 .so libraries
+task windows             # windows_x86_64/gdmarkdown.dll
 
 # Test and verify
 task test:native         # fast headless C++ unit tests (parser, callouts, table sizing)
 task test:extension-load # throwaway Godot project load probe
 task test:gdscript       # full gdtest integration suite
 task lint                # gdkit format, lint, license, and uid checks
-task verify:package      # cut and verify all 8 gpm slices + reproducibility
+task verify:package      # cut and verify all 9 gpm slices + reproducibility
 
 # Showcase, benchmarks, and screenshots
 task demo                        # open the interactive showcase

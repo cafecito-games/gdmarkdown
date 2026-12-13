@@ -6,6 +6,7 @@
 #   scripts/build-native ios
 #   scripts/build-native android [arm64|arm32|x86_64|all]
 #   scripts/build-native linux [x86_64|arm64|all]
+#   scripts/build-native windows
 #   scripts/build-native test-native
 set -euo pipefail
 
@@ -409,6 +410,25 @@ build_linux() {
 	done
 }
 
+build_windows() {
+	case "$(uname -s)" in
+		MINGW* | MSYS*) ;;
+		*) fail "build Windows x86_64 from Git Bash on Windows" ;;
+	esac
+	require_command scons "install via python -m pip install scons"
+
+	(
+		cd "${native_directory}"
+		scons platform=windows arch=x86_64 target=template_release use_static_cpp=yes -j "$(detect_job_count)"
+	)
+
+	local source_library="${native_directory}/build/windows_x86_64/libgdmarkdown.windows.template_release.x86_64.dll"
+	local output_directory="${addon_binary_directory}/windows_x86_64"
+	mkdir -p "${output_directory}"
+	cp "${source_library}" "${output_directory}/gdmarkdown.dll"
+	echo "Built Windows (x86_64) library at ${output_directory}/gdmarkdown.dll"
+}
+
 run_native_tests() {
 	local cpp_compiler=""
 	local c_compiler=""
@@ -476,11 +496,14 @@ case "${subcommand}" in
 	linux)
 		build_linux "$@"
 		;;
+	windows)
+		build_windows
+		;;
 	test-native)
 		run_native_tests "$@"
 		;;
 	*)
-		echo "usage: scripts/build-native <macos|ios|android|linux|test-native> [args...]" >&2
+		echo "usage: scripts/build-native <macos|ios|android|linux|windows|test-native> [args...]" >&2
 		exit 2
 		;;
 esac

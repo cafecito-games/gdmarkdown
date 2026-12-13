@@ -25,6 +25,11 @@ tasks:
     cmds:
       - ./scripts/build-native linux {{.CLI_ARGS}}
 
+  windows:
+    desc: Build the Windows x86_64 native GDExtension DLL
+    cmds:
+      - bash ./scripts/build-native windows
+
   native:
     desc: Build all native targets supported by the current host
     cmds:
@@ -37,6 +42,9 @@ tasks:
               ;;
             Linux)
               ./scripts/build-native linux
+              ;;
+            MINGW* | MSYS*)
+              bash ./scripts/build-native windows
               ;;
             *)
               echo "Unsupported host OS: $(uname -s)" >&2
@@ -52,7 +60,7 @@ tasks:
   test:extension-load:
     desc: Load the addon in a throwaway Godot project and assert native classes register
     cmds:
-      - ./scripts/test-gdextension-load
+      - bash ./scripts/test-gdextension-load
 
   test:gdscript:
     desc: Run the gdtest integration suite

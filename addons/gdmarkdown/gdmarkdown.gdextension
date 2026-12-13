@@ -17,3 +17,4 @@ android.debug.x86_64   = "res://addons/gdmarkdown/bin/android/libgdmarkdown.andr
 android.release.x86_64 = "res://addons/gdmarkdown/bin/android/libgdmarkdown.android.release.x86_64.so"
 linux.x86_64           = "res://addons/gdmarkdown/bin/linux_x86_64/libgdmarkdown.so"
 linux.arm64            = "res://addons/gdmarkdown/bin/linux_arm64/libgdmarkdown.so"
+windows.x86_64         = "res://addons/gdmarkdown/bin/windows_x86_64/gdmarkdown.dll"

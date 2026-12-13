@@ -1,0 +1,2 @@
+scripts/build-native text eol=lf
+scripts/test-gdextension-load text eol=lf

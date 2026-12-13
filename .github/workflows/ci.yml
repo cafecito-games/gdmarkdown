@@ -223,3 +223,6 @@ jobs:
 
       - name: Build Linux arm64 native library
         run: scripts/build-native linux arm64
+
+  build-windows:
+    uses: ./.github/workflows/windows.yml

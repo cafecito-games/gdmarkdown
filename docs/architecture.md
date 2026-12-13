@@ -245,6 +245,7 @@ One C++17 codebase builds across all targets via SCons against `godot-cpp`:
 | iOS (device + simulator `arm64`) | `task ios` | `ios/gdmarkdown.xcframework` (dynamic Mach-O dylibs, signed via `scripts/sign-ios-frameworks`) |
 | Android (`arm64`, `arm32`, `x86_64`) | `task android` | `android/libgdmarkdown.android.release.<arch>.so` |
 | Linux (`x86_64`, `arm64`) | `task linux` | `linux_<arch>/libgdmarkdown.so` |
+| Windows (`x86_64`) | `task windows` | `windows_x86_64/gdmarkdown.dll` |
 
 `addons/gdmarkdown/gdmarkdown.gdextension` declares `compatibility_minimum =
 "4.6"` (matching Godot 4.6+ dynamic iOS `.xcframework` loading) and maps every
@@ -260,11 +261,11 @@ platform library path explicitly.
 - `scripts/package-addon` stages the addon tree, injects the release version
   into `plugin.cfg`, and invokes `gpm package`. Because every native binary is
   declared in `[libraries]` inside `gdmarkdown.gdextension`, `gpm` automatically
-  partitions the release into 8 slices: `core`, `ios`, `macos.arm64`,
-  `android.arm64`, `android.arm32`, `android.x86_64`, `linux.x86_64`, and
-  `linux.arm64`.
+  partitions the release into 9 slices: `core`, `ios`, `macos.arm64`,
+  `android.arm64`, `android.arm32`, `android.x86_64`, `linux.x86_64`,
+  `linux.arm64`, and `windows.x86_64`.
 - `scripts/package-addon` asserts that `core` carries zero native binaries or
-  `native/` sources, and `scripts/verify-package` verifies the full 8-slice
+  `native/` sources, and `scripts/verify-package` verifies the full 9-slice
   contract and byte-for-byte archive reproducibility (synthesizing placeholder
   binaries on single-OS hosts when cross-OS artifacts are absent).
 
@@ -279,7 +280,7 @@ task lint                # gdkit format, lint, license, and uid checks
 task test:native         # C++ unit tests (parser, callouts, HTML stripping, table sizing)
 task test:extension-load # throwaway Godot project GDExtension load verification
 task test:gdscript       # gdtest integration suite
-task verify:package      # 8-slice packaging contract and reproducibility check
+task verify:package      # 9-slice packaging contract and reproducibility check
 ```
 
 The interactive showcase in `demo/` (`demo/demo.tscn`, `demo/demo.gd`,

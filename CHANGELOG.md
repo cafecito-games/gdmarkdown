@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Windows x86_64 support in the full addon ZIP and the `windows.x86_64` gpm slice.
+
 ## [0.3.0] - 2026-11-25
 
 ### Fixed

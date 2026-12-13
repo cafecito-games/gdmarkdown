@@ -88,6 +88,14 @@ func _init() -> void:
 			printerr("MISSING_CLASS: " + String(class_symbol))
 			quit(1)
 			return
+	var view: MarkdownView = MarkdownView.new()
+	view.markdown = "- [x] Done\n- [ ] Pending"
+	var parsed: bool = view.get_task_count() == 2 and view.is_task_checked(0) and not view.is_task_checked(1)
+	view.free()
+	if not parsed:
+		printerr("MarkdownView failed to parse task states")
+		quit(1)
+		return
 	print("EXTENSION_LOAD_PROBE_OK")
 	quit(0)
 EOF
