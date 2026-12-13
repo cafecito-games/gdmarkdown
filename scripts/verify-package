@@ -103,6 +103,7 @@ expected_slices=(
 	android.x86_64
 	linux.x86_64
 	linux.arm64
+	windows.x86_64
 )
 
 slice_count="$(grep -cE '^[[:space:]]*\[slices\.([A-Za-z0-9_-]+|"[^"]+")\]$' "${index_file}" || true)"
@@ -182,6 +183,7 @@ assert_in_slice android.arm32 "bin/android/libgdmarkdown.android.release.arm32.s
 assert_in_slice android.x86_64 "bin/android/libgdmarkdown.android.release.x86_64.so"
 assert_in_slice linux.x86_64 "bin/linux_x86_64/libgdmarkdown.so"
 assert_in_slice linux.arm64 "bin/linux_arm64/libgdmarkdown.so"
+assert_in_slice windows.x86_64 "bin/windows_x86_64/gdmarkdown.dll"
 
 assert_not_in_slice core "bin/"
 assert_not_in_slice linux.x86_64 "bin/linux_arm64/"

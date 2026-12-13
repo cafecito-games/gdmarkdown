@@ -348,8 +348,12 @@ jobs:
           path: ${{ runner.temp }}/apple-binaries.tar
           if-no-files-found: error
 
+  build-windows:
+    needs: quality
+    uses: ./.github/workflows/windows.yml
+
   publish:
-    needs: [quality, build-android, build-linux-arm64, build-apple]
+    needs: [quality, build-windows, build-android, build-linux-arm64, build-apple]
     runs-on: ubuntu-22.04
     permissions:
       contents: write
@@ -435,6 +439,12 @@ jobs:
         with:
           name: binaries-linux-arm64
           path: addons/gdmarkdown/bin/linux_arm64
+
+      - name: Download Windows x86_64 DLL
+        uses: actions/download-artifact@v4
+        with:
+          name: binaries-windows-x86_64
+          path: addons/gdmarkdown/bin/windows_x86_64
 
       - name: Download Apple binaries
         uses: actions/download-artifact@v4
